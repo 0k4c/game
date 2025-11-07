@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idle Empire Builder - 放置系帝国建設ゲーム</title>
+    <meta name="description" content="クリックと放置で巨大な帝国を築こう！中毒性抜群の無料ブラウザゲーム">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 広告スペース（上部バナー） -->
+    <div class="ad-container ad-top">
+        <div class="ad-placeholder">
+            <!-- Google AdSense コードをここに挿入 -->
+            <p style="text-align: center; color: #666;">広告スペース (728x90)</p>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <!-- ヘッダー -->
+        <header class="game-header">
+            <h1>⚔️ Idle Empire Builder</h1>
+            <div class="prestige-info">
+                <span id="prestigeLevel">威光レベル: 0</span>
+                <span id="prestigeBonus">ボーナス: +0%</span>
+            </div>
+        </header>
+
+        <!-- メインゲームエリア -->
+        <div class="game-content">
+            <!-- 左パネル：リソース表示とクリック -->
+            <div class="panel left-panel">
+                <div class="resources">
+                    <div class="resource-item">
+                        <span class="resource-icon">💰</span>
+                        <div class="resource-info">
+                            <div class="resource-name">ゴールド</div>
+                            <div class="resource-amount" id="goldAmount">0</div>
+                        </div>
+                    </div>
+                    <div class="resource-item">
+                        <span class="resource-icon">⚡</span>
+                        <div class="resource-info">
+                            <div class="resource-name">毎秒生産</div>
+                            <div class="resource-amount" id="goldPerSecond">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- クリックエリア -->
+                <div class="click-area">
+                    <button id="mainClickBtn" class="main-click-btn">
+                        <span class="btn-icon">🏰</span>
+                        <span class="btn-text">帝国を拡大</span>
+                        <span class="click-value" id="clickValue">+1</span>
+                    </button>
+                    <div id="clickEffects"></div>
+                </div>
+
+                <!-- 統計情報 -->
+                <div class="stats">
+                    <h3>📊 統計</h3>
+                    <div class="stat-item">
+                        <span>総クリック数:</span>
+                        <span id="totalClicks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>総獲得ゴールド:</span>
+                        <span id="totalGold">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>プレイ時間:</span>
+                        <span id="playTime">0秒</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中央パネル：建物購入 -->
+            <div class="panel center-panel">
+                <h2>🏗️ 建物</h2>
+                <div id="buildingsList" class="buildings-list">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+
+                <!-- 広告スペース（中央） -->
+                <div class="ad-container ad-center">
+                    <div class="ad-placeholder">
+                        <p style="text-align: center; color: #666;">広告スペース (300x250)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右パネル：アップグレード -->
+            <div class="panel right-panel">
+                <h2>⬆️ アップグレード</h2>
+                <div id="upgradesList" class="upgrades-list">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+
+                <!-- プレステージセクション -->
+                <div class="prestige-section">
+                    <h2>✨ 威光システム</h2>
+                    <p>全てをリセットして強力なボーナスを獲得</p>
+                    <div class="prestige-info-detail">
+                        <p>獲得威光ポイント: <span id="prestigePoints">0</span></p>
+                        <p>次のボーナス: <span id="nextBonus">+10%</span></p>
+                    </div>
+                    <button id="prestigeBtn" class="prestige-btn" disabled>
+                        威光を得る
+                    </button>
+                </div>
+
+                <!-- ゲーム管理 -->
+                <div class="game-controls">
+                    <button id="saveBtn" class="control-btn">💾 セーブ</button>
+                    <button id="loadBtn" class="control-btn">📁 ロード</button>
+                    <button id="resetBtn" class="control-btn danger">🔄 リセット</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <footer class="game-footer">
+            <p>© 2025 Idle Empire Builder | v1.0.0 | <a href="privacy.html" style="color: #8b5cf6; text-decoration: none;">プライバシーポリシー</a></p>
+        </footer>
+    </div>
+
+    <!-- 広告スペース（下部バナー） -->
+    <div class="ad-container ad-bottom">
+        <div class="ad-placeholder">
+            <p style="text-align: center; color: #666;">広告スペース (728x90)</p>
+        </div>
+    </div>
+
+    <!-- 通知システム -->
+    <div id="notifications"></div>
+
+    <!-- JavaScriptファイル -->
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/save.js"></script>
+</body>
+</html>
